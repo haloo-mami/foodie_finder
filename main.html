@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Finder</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <button class="header-container" id="headerBtn">
+            <div class="logo">🍕</div>
+            <div class="text-content">
+                <h1>Foodie Finder</h1>
+                <p>What do you wanna eat today?</p>
+            </div>
+        </button>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            
+            <!-- Login Form -->
+            <div class="auth-container" id="loginForm">
+                <h2>Login</h2>
+                <div class="auth-form">
+                    <input type="text" placeholder="Username or Email" class="input-field" id="loginUsername">
+                    <input type="password" placeholder="Password" class="input-field" id="loginPassword">
+                    <button class="submit-btn" id="loginBtn">Login</button>
+                    <p class="switch-text">Don't have an account? <span class="switch-link" id="showSignup">Sign Up</span></p>
+                    <p class="error-message" id="loginError"></p>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-container" id="signupForm" style="display: none;">
+                <h2>Sign Up</h2>
+                <div class="auth-form">
+                    <input type="text" placeholder="Username" class="input-field" id="signupUsername">
+                    <input type="email" placeholder="Email" class="input-field" id="signupEmail">
+                    <input type="password" placeholder="Password" class="input-field" id="signupPassword">
+                    <button class="submit-btn" id="signupBtn">Sign Up</button>
+                    <p class="switch-text">Already have an account? <span class="switch-link" id="showLogin">Login</span></p>
+                    <p class="error-message" id="signupError"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cuisines Page -->
+    <div class="cuisines-page" id="cuisinesPage">
+        <div class="cuisines-header">
+            <div class="welcome-section">
+                <h1 id="welcomeMessage">Choose Your Cuisine</h1>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+            <p>Select a cuisine to discover recipes</p>
+        </div>
+        <div class="cuisines-grid">
+            <div class="cuisine-card" data-cuisine="Italian">
+                <div class="cuisine-image">🍝</div>
+                <div class="cuisine-info">
+                    <h3>Italian</h3>
+                    <p>Pasta, Pizza & More</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="Chinese">
+                <div class="cuisine-image">🥟</div>
+                <div class="cuisine-info">
+                    <h3>Chinese</h3>
+                    <p>Dumplings & Noodles</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="Mexican">
+                <div class="cuisine-image">🌮</div>
+                <div class="cuisine-info">
+                    <h3>Mexican</h3>
+                    <p>Tacos & Burritos</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="Indian">
+                <div class="cuisine-image">🍛</div>
+                <div class="cuisine-info">
+                    <h3>Indian</h3>
+                    <p>Curry & Biryani</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="Japanese">
+                <div class="cuisine-image">🍣</div>
+                <div class="cuisine-info">
+                    <h3>Japanese</h3>
+                    <p>Sushi & Ramen</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="American">
+                <div class="cuisine-image">🍔</div>
+                <div class="cuisine-info">
+                    <h3>American</h3>
+                    <p>Burgers & BBQ</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="Thai">
+                <div class="cuisine-image">🍜</div>
+                <div class="cuisine-info">
+                    <h3>Thai</h3>
+                    <p>Pad Thai & Tom Yum</p>
+                </div>
+            </div>
+            <div class="cuisine-card" data-cuisine="French">
+                <div class="cuisine-image">🥐</div>
+                <div class="cuisine-info">
+                    <h3>French</h3>
+                    <p>Croissants & Pastries</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ingredients Page -->
+    <div class="ingredients-page" id="ingredientsPage">
+        <div class="ingredients-container">
+            <button class="back-btn" id="backBtn">← Back to Cuisines</button>
+            <h2 id="cuisineTitle">Italian Cuisine</h2>
+            <p class="subtitle">Enter the ingredients you have</p>
+            <textarea class="ingredients-input" id="ingredientsInput" placeholder="Enter ingredients separated by commas (e.g., tomatoes, pasta, cheese, garlic, olive oil)"></textarea>
+            <button class="find-recipes-btn" id="findRecipesBtn">Find Recipes</button>
+            <div class="recipes-results hidden" id="recipesResults"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
